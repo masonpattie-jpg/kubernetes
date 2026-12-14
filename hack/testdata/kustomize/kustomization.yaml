@@ -3,3 +3,17 @@ resources:
 - deployment.yaml
 - service.yaml
 - configmap.yaml
+patches:
+- patch: |-
+    apiVersion: apps/v1
+    kind: Deployment
+    metadata:
+      name: the-deployment
+    spec:
+      template:
+        spec:
+          securityContext:
+            runAsNonRoot: true
+  target:
+    kind: Deployment
+    name: the-deployment
